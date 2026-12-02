@@ -50,6 +50,19 @@ minted; older releases stay published so existing installs keep working. Models
 are re-converted **only** on such a bump (or when a voice is added) — not on any
 particular schedule.
 
+## Pinyin table (`pinyin-1`)
+
+The [`pinyin-1`](https://github.com/bogdanr/fono-voice/releases/tag/pinyin-1)
+release carries the Chinese pinyin table, `zh_pinyin.bin` (341,093 B), plus its
+`NOTICE`. It is not a model: it maps Han characters to tone-marked pinyin
+syllables and the polyphone phrases whose reading differs from the
+single-character defaults. Fono's local engine uses it to drive Piper's Chinese
+voice (`zh_CN-chaowen-medium`), whose phoneme map is pinyin initials, finals and
+tone digits rather than IPA. The table is engine-independent data (MIT, derived
+from `pypinyin`, `pinyin-data` and `phrase-pinyin-data`), so a future Kokoro
+Chinese encoder can share it. The generator lives in the Fono repo at
+`scripts/gen-pinyin-table.py`.
+
 ## Available voices
 
 The [`ort-1.24.2`](https://github.com/bogdanr/fono-voice/releases/tag/ort-1.24.2)
