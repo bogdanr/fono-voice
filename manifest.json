@@ -1562,6 +1562,103 @@
             "dataset_url": "https://github.com/PalabraAI/redimnet2"
           }
         }
+      ],
+      "wake_shared_graphs": [
+        {
+          "name": "melspectrogram",
+          "role": "mel front-end shared by every wake phrase",
+          "license": "Apache-2.0",
+          "status": "hosted",
+          "file": {
+            "name": "melspectrogram.ort",
+            "size": 1097072,
+            "sha256": "80827b4a8f15c67b89c55114ad674bfcc5ab1e7a843330a2325bac274146e104"
+          },
+          "source": {
+            "upstream": "dscripka/openWakeWord",
+            "version": "v0.5.1"
+          }
+        },
+        {
+          "name": "embedding",
+          "role": "speech_embedding backbone shared by every wake phrase",
+          "license": "Apache-2.0",
+          "status": "hosted",
+          "file": {
+            "name": "embedding.ort",
+            "size": 1355792,
+            "sha256": "4214565a4a21a20ac066cf91e97300fe567009a2ee973c27714b47dea8a95612"
+          },
+          "source": {
+            "upstream": "dscripka/openWakeWord",
+            "version": "v0.5.1"
+          }
+        }
+      ],
+      "wake_models": [
+        {
+          "id": "hey_jarvis",
+          "label": "Hey Jarvis (community)",
+          "engine": "openwakeword",
+          "languages": [
+            "en"
+          ],
+          "license": "CC-BY-NC-SA-4.0",
+          "noncommercial": true,
+          "threshold": 0.5,
+          "status": "hosted",
+          "file": {
+            "name": "hey_jarvis.ort",
+            "size": 1286056,
+            "sha256": "2023946e4a31e526974318844f7320798de8a5cb81e2777f6caa62dde25f584e"
+          },
+          "source": {
+            "upstream": "dscripka/openWakeWord",
+            "version": "v0.5.1"
+          }
+        },
+        {
+          "id": "alexa",
+          "label": "Alexa (community)",
+          "engine": "openwakeword",
+          "languages": [
+            "en"
+          ],
+          "license": "CC-BY-NC-SA-4.0",
+          "noncommercial": true,
+          "threshold": 0.5,
+          "status": "hosted",
+          "file": {
+            "name": "alexa.ort",
+            "size": 858056,
+            "sha256": "1c15a4076166dbd624425b6e93e03816a95dff5f73fb129b03e4d2b23230d65a"
+          },
+          "source": {
+            "upstream": "dscripka/openWakeWord",
+            "version": "v0.5.1"
+          }
+        },
+        {
+          "id": "hey_mycroft",
+          "label": "Hey Mycroft (community)",
+          "engine": "openwakeword",
+          "languages": [
+            "en"
+          ],
+          "license": "CC-BY-NC-SA-4.0",
+          "noncommercial": true,
+          "threshold": 0.5,
+          "status": "hosted",
+          "file": {
+            "name": "hey_mycroft.ort",
+            "size": 864560,
+            "sha256": "d7f71e68387e74ae715cae1c38521fe1838551a16f8028f94a66e18daad2a81f"
+          },
+          "source": {
+            "upstream": "dscripka/openWakeWord",
+            "version": "v0.5.1"
+          }
+        }
       ]
     }
   }
