@@ -161,6 +161,12 @@ jobs:
           #   XNNPACK is intentionally NOT enabled: the voice models are all
           #       CPU-realtime without it, and enabling it dragged in extra
           #       FetchContent deps (cpuinfo/pthreadpool/xnnpack) for no gain.
+          #   --enable_msvc_static_runtime: build every object /MT (the static
+          #       C and C++ runtime) instead of /MD, so fono.exe can link the
+          #       runtime in and start on a Windows without the Visual C++
+          #       Redistributable. Also switches protobuf and abseil to it.
+          #       Libraries built /MD (the onnxruntime-1.24.2 release) link
+          #       only into a /MD fono.exe; mixing the two fails with LNK2038.
           #   CMAKE_MSVC_DEBUG_INFORMATION_FORMAT= (empty): stop MSVC from
           #       embedding CodeView debug records (.debug$S/.debug$T) into
           #       every object. Those records are ~70% of each object and
@@ -182,6 +188,7 @@ jobs:
             --cmake_generator "Visual Studio 17 2022" `
             --cmake_extra_defines CMAKE_SKIP_INSTALL_RULES=ON `
             --cmake_extra_defines FETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER `
+            --enable_msvc_static_runtime `
             --cmake_extra_defines CMAKE_MSVC_DEBUG_INFORMATION_FORMAT=
 
           # Merge every static .lib the build emitted into one onnxruntime.lib.
