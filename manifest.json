@@ -3,6 +3,26 @@
   "description": "Index of pre-converted ONNX Runtime (.ort) voice models hosted by fono-voice. Models are published as GitHub release assets tagged by ONNX Runtime ABI version; this file is the canonical machine-readable catalog. Two engines are indexed: Piper VITS voices (one .ort model + .onnx.json config sidecar each) and Kokoro voices (English; all share one kokoro-v1.0-q8f16.ort model and carry a per-voice 510x256 f32 .style.bin voice pack, byte-identical to the upstream onnx-community/Kokoro-82M-v1.0-ONNX voice tensors). Kokoro entries add a 'gender' field. Per-voice license is taken from the upstream MODEL_CARD (Piper) or the upstream model card (Kokoro is Apache-2.0); check it before commercial use (some Piper voices are non-commercial). A third section, 'speaker_models', indexes ReDimNet2 speaker-verification embedding graphs (redimnet2-b3 default, redimnet2-b6 max tier; PalabraAI, MIT, opset 17, 192-dim embedding) each with a 'frontend' fbank spec and a pending AS-Norm 'cohort' sidecar; these are self-exported from the upstream .pt and require the unioned onnxruntime/ops.config minimal-runtime rebuild.",
   "repo": "bogdanr/fono-voice",
   "asset_url_template": "https://github.com/bogdanr/fono-voice/releases/download/{release_tag}/{file}",
+  "pinyin": {
+    "release_tag": "pinyin-1",
+    "file": "zh_pinyin.bin",
+    "size": 341093,
+    "sha256": "b87b2f7acd78401872c4e3b7486e98cc248e65bbd75a6d9f92c6e5b726b17361",
+    "notice": "NOTICE",
+    "format_version": 1,
+    "engine_independent": true,
+    "license": "MIT",
+    "description": "Tone-marked pinyin table: the TONE3 syllable list, single-character defaults and the polyphone phrases whose reading differs from those defaults. Drives the Chinese Piper voice's initials/finals/tone-digit tokens and is reusable by a Kokoro Chinese encoder.",
+    "source": {
+      "generator": "https://github.com/bogdanr/fono/blob/main/scripts/gen-pinyin-table.py",
+      "pypinyin": "0.55.0",
+      "upstream": {
+        "python-pinyin": "https://github.com/mozillazg/python-pinyin",
+        "pinyin-data": "https://github.com/mozillazg/pinyin-data",
+        "phrase-pinyin-data": "https://github.com/mozillazg/phrase-pinyin-data"
+      }
+    }
+  },
   "ort_abi_versions": {
     "1.24.2": {
       "onnxruntime_version": "1.24.2",
